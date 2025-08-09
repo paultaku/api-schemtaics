@@ -1,0 +1,32 @@
+{
+  "name": "api-schemtaics",
+  "version": "0.0.1",
+  "description": "Generate code from Swagger/OpenAPI using templates.",
+  "main": "dist/index.js",
+  "bin": {
+    "api-schematic": "dist/cli.js"
+  },
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/cli.js",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [
+    "swagger",
+    "openapi",
+    "codegen",
+    "cli"
+  ],
+  "author": "",
+  "license": "ISC",
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "commander": "^11.1.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.0",
+    "typescript": "^5.4.0"
+  }
+}
