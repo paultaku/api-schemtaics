@@ -108,7 +108,6 @@ function validateOptions(raw: Partial<CliOptions>): CliOptions {
     throw new Error(`template must be a file or a directory: ${template}`);
   }
 
-  // output 允许不存在，自动创建
   const outputDir = isDirectory(output) ? output : path.dirname(output);
   ensureDirectoryExists(outputDir);
 

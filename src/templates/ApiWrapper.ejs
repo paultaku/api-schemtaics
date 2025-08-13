@@ -1,0 +1,62 @@
+// Generated API Wrapper for <%= lang === 'ts' ? 'TypeScript' : 'JavaScript' %>
+// Generated from API specification
+
+<% if (lang === 'ts') { %>
+export interface ApiWrapperOptions {
+  baseUrl: string;
+  headers?: Record<string, string>;
+}
+
+export class ApiWrapper {
+  private baseUrl: string;
+  private headers: Record<string, string>;
+
+  constructor(options: ApiWrapperOptions) {
+    this.baseUrl = options.baseUrl;
+    this.headers = options.headers || {};
+  }
+
+  async request<T>(endpoint: string, options?: RequestInit): Promise<T> {
+    const url = `${this.baseUrl}${endpoint}`;
+    const response = await fetch(url, {
+      ...options,
+      headers: {
+        ...this.headers,
+        ...options?.headers,
+      },
+    });
+    
+    if (!response.ok) {
+      throw new Error(`HTTP error! status: ${response.status}`);
+    }
+    
+    return response.json();
+  }
+}
+<% } else { %>
+class ApiWrapper {
+  constructor(options) {
+    this.baseUrl = options.baseUrl;
+    this.headers = options.headers || {};
+  }
+
+  async request(endpoint, options = {}) {
+    const url = `${this.baseUrl}${endpoint}`;
+    const response = await fetch(url, {
+      ...options,
+      headers: {
+        ...this.headers,
+        ...options.headers,
+      },
+    });
+    
+    if (!response.ok) {
+      throw new Error(`HTTP error! status: ${response.status}`);
+    }
+    
+    return response.json();
+  }
+}
+
+module.exports = { ApiWrapper };
+<% } %>

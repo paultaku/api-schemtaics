@@ -7,8 +7,8 @@
     "api-schematic": "dist/cli.js"
   },
   "scripts": {
-    "build": "tsc",
-    "start": "node dist/cli.js",
+    "build": "tsc && cp -r src/templates dist/",
+    "start": "node dist/cli.js ",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "keywords": [
@@ -23,9 +23,13 @@
     "node": ">=18"
   },
   "dependencies": {
-    "commander": "^11.1.0"
+    "@apidevtools/swagger-parser": "^12.0.0",
+    "commander": "^11.1.0",
+    "ejs": "^3.1.9",
+    "openapi-types": "^12.1.3"
   },
   "devDependencies": {
+    "@types/ejs": "^3.1.4",
     "@types/node": "^20.11.0",
     "typescript": "^5.4.0"
   }

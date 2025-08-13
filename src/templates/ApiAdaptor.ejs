@@ -1,0 +1,63 @@
+// Generated API Adaptor for <%= lang === 'ts' ? 'TypeScript' : 'JavaScript' %>
+// Generated from API specification
+
+<% if (lang === 'ts') { %>
+export interface ApiAdaptorConfig {
+  baseUrl: string;
+  timeout?: number;
+  retries?: number;
+}
+
+export class ApiAdaptor {
+  private config: ApiAdaptorConfig;
+  private wrapper: any;
+
+  constructor(config: ApiAdaptorConfig) {
+    this.config = {
+      timeout: 5000,
+      retries: 3,
+      ...config,
+    };
+  }
+
+  async execute<T>(endpoint: string, options?: any): Promise<T> {
+    try {
+      const response = await this.wrapper.request(endpoint, options);
+      return response;
+    } catch (error) {
+      console.error(`API request failed for ${endpoint}:`, error);
+      throw error;
+    }
+  }
+
+  setWrapper(wrapper: any) {
+    this.wrapper = wrapper;
+  }
+}
+<% } else { %>
+class ApiAdaptor {
+  constructor(config) {
+    this.config = {
+      timeout: 5000,
+      retries: 3,
+      ...config,
+    };
+  }
+
+  async execute(endpoint, options = {}) {
+    try {
+      const response = await this.wrapper.request(endpoint, options);
+      return response;
+    } catch (error) {
+      console.error(`API request failed for ${endpoint}:`, error);
+      throw error;
+    }
+  }
+
+  setWrapper(wrapper) {
+    this.wrapper = wrapper;
+  }
+}
+
+module.exports = { ApiAdaptor };
+<% } %>
