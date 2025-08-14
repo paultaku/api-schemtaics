@@ -1,0 +1,32 @@
+# Cursor Configuration Rules
+
+## Language Settings
+
+- Always use English for export comments, function documentation, and API documentation
+- Use English for all code comments that will be exported or part of the public API
+- Maintain consistency in English terminology across the codebase
+
+## Code Style
+
+- Follow TypeScript best practices
+- Use clear, descriptive English names for functions, variables, and classes
+- Write comprehensive English documentation for all exported functions and classes
+
+## Export Documentation
+
+- All exported functions must have English JSDoc comments
+- API documentation should be written in English
+- Example usage should be provided in English
+- Error messages and user-facing text should be in English
+
+## Template Generation
+
+- When generating code templates, use English for all comments and documentation
+- API schemas and descriptions should be in English
+- Generated code should have English documentation
+
+## File Naming
+
+- Use English names for files and directories
+- Follow kebab-case or camelCase conventions as appropriate
+- Avoid non-English characters in file names
